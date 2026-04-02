@@ -267,6 +267,8 @@ extension STPPaymentMethodType {
                 return .pm_type_multibanco
             case .OXXO:
                 return .pm_type_oxxo
+            case .payByBank:
+                return .pm_type_paybybank
             case .paynow:
                 return .pm_type_paynow
             case .payPay:
