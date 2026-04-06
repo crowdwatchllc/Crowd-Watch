@@ -10,6 +10,9 @@ PATCH
 * [Fixed] Fixed amounts in HUF being formatted incorrectly.
 * [Fixed] Improved loading times for integrations that have Link disabled.
 
+### Identity
+* [Improved] Improved StripeIdentity analytics with richer error details and screen/camera context to help debug verification flows.
+
 ## 25.9.0 2026-03-24
 ### PaymentSheet
 * [Fixed] Fixed a crash when loading PaymentSheet, FlowController, and EmbeddedPaymentElement when compiling with XCode 26.4 / Swift 6.3 due to [a compiler bug](https://github.com/swiftlang/swift/issues/87481)
