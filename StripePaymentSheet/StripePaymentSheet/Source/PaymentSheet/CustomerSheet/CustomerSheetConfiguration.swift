@@ -108,9 +108,25 @@ extension CustomerSheet {
         /// A Stripe payment method was selected
         case paymentMethod(paymentMethod: STPPaymentMethod, paymentOptionDisplayData: PaymentOptionDisplayData)
 
+        /// Temporary flag for card art development/testing. Will be removed before GA.
+        @_spi(STP) public static var _cardArtEnabled: Bool = false
+
         /// Create a PaymentOptionSelection for a saved payment method.
         public static func paymentMethod(_ paymentMethod: STPPaymentMethod) -> PaymentOptionSelection {
-            let data = PaymentOptionDisplayData(image: paymentMethod.makeIcon(), label: paymentMethod.paymentSheetLabel)
+            let cardNetworkImage = paymentMethod.makeIcon()
+            // Note we will move this to a common place once this gets merged: e428cd7eff16bc35eaacb4c32103b6ef19234863
+            let image: UIImage
+            if _cardArtEnabled, let cardArtURL = paymentMethod.cardArtCDNURL(height: 28) {
+                let downloaded = DownloadManager.sharedManager.downloadImage(
+                    url: cardArtURL,
+                    placeholder: cardNetworkImage,
+                    updateHandler: nil
+                )
+                image = downloaded == cardNetworkImage ? downloaded : downloaded.roundedWithBorder(radius: 3)
+            } else {
+                image = cardNetworkImage
+            }
+            let data = PaymentOptionDisplayData(image: image, label: paymentMethod.paymentSheetLabel)
             return .paymentMethod(paymentMethod: paymentMethod, paymentOptionDisplayData: data)
         }
 
