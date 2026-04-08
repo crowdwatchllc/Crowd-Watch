@@ -74,9 +74,7 @@ final class LinkPaymentMethodPicker: UIView {
         guard let dataSource else { return false }
         return selectedPaymentMethod.map { dataSource.isPaymentMethodSupported($0) } ?? false
     }
-
-    var supportedPaymentMethodTypes = Set(ConsumerPaymentDetails.DetailsType.allCases)
-
+    
     var selectedPaymentMethod: ConsumerPaymentDetails? {
         let count = dataSource?.numberOfPaymentMethods(in: self) ?? 0
 
